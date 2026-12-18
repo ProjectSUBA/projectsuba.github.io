@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
   return (
     <>
-      <PageHeader title={project.title} variant={project.tone} meta={`${project.place}. Since ${project.since}. Part of ${project.wing}.`}>
+      <PageHeader title={project.title} meta={`${project.place}. Since ${project.since}. Part of ${project.wing}.`}>
         {project.summary}
       </PageHeader>
 

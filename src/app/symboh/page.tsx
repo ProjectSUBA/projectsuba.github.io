@@ -19,11 +19,10 @@ export default function SymbohPage() {
     <>
       <PageHeader
         title="Symboh"
-        variant="blue"
         actions={
           <>
-            <ButtonLink href="/publications?wing=Symboh" variant="gold">Read our research</ButtonLink>
-            <ButtonLink href="/get-involved#collaborate" variant="ghost">Collaborate with us</ButtonLink>
+            <ButtonLink href="/publications?wing=Symboh">Read our research</ButtonLink>
+            <ButtonLink href="/get-involved#collaborate" variant="outline">Collaborate with us</ButtonLink>
           </>
         }
       >

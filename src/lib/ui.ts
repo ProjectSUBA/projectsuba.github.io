@@ -1,4 +1,4 @@
-import type { Publication, ProjectTone } from '@/lib/types';
+import type { Publication } from '@/lib/types';
 
 /**
  * Format an ISO date (YYYY-MM-DD). Pinned to UTC so the server build and the
@@ -53,14 +53,3 @@ export const wingText = {
   Symboh: 'text-blue-ink',
   Comma: 'text-green-ink',
 } as const;
-
-/**
- * Flat colour blocks taken from the SUBA logo. Every pair meets WCAG AA contrast:
- * white on the deep green and blue, dark green on the yellow and orange.
- */
-export const toneStyles: Record<ProjectTone, { bg: string; text: string }> = {
-  yellow: { bg: 'bg-mikado', text: 'text-forest' },
-  green: { bg: 'bg-dark-green on-dark', text: 'text-white' },
-  blue: { bg: 'bg-blue-fill on-dark', text: 'text-white' },
-  orange: { bg: 'bg-sunshade', text: 'text-forest' },
-};
