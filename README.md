@@ -127,11 +127,11 @@ The site is meant to look like a small organisation made it, not a template. Whi
 
 ## What is still placeholder
 
-- **Photographs.** Every photo slot shows an empty frame marked "Photograph to be added". See `BRAND_ASSETS.md`: adding a photo is two steps and no page edits.
+- **Photographs.** There are none on the site yet, and an empty photo slot shows nothing. See `BRAND_ASSETS.md`: adding a photo is two steps and no page edits.
 - **The team and legal status.** The About page shows neither until you fill in `team` (`src/lib/data/index.ts`) and `LEGAL_STATUS` (`src/lib/site.ts`).
-- **Figures, publications and updates.** These are sample content. They have been made consistent with each other, but check every number and date against your real records before relying on them publicly.
+- **Figures.** The numbers come from SUBA's own field records. Each one says what it counts and which dates it covers. Update them as new drives and plantations are recorded.
 - **Publication PDFs.** None are hosted yet. Three publications are online as summaries (visitors can request the full document by email), one in full, and two are marked "Full text coming soon".
-- **Freshness.** The newest update is from 2025. A site that looks inactive loses trust, so add real updates when you have them.
+- **Freshness.** The newest update is from July 2025. A site that looks inactive loses trust, so add updates when you have them.
 
 Things the site does not have yet, because they need information only SUBA has: a donation route and Khasi-language content.
 

@@ -100,12 +100,6 @@
     outline-offset: 0;
     border-color: #1A1A1A;
   }
-  .field-dark {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.7);
-    color: #ffffff;
-  }
-  .field-dark::placeholder { color: rgba(255, 255, 255, 0.75); }
 }
 
 /* Focus ring: dark on light surfaces, yellow on dark ones (.on-dark). */

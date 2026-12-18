@@ -90,7 +90,7 @@ export default function AboutPage() {
       {team.length > 0 && (
         <Section tone="deep" labelledBy="team-heading">
           <h2 id="team-heading" className="mb-8 font-display text-3xl font-bold">The people behind SUBA</h2>
-          {photos['team'] && <FieldPhoto id="team" caption="The SUBA team" aspect="16/9" className="mb-10" />}
+          {photos['team'] && <FieldPhoto id="team" caption="The SUBA team" className="mb-10" />}
           <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((member) => (
               <li key={member.name}>

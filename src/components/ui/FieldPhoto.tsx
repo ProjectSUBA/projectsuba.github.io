@@ -5,19 +5,17 @@ import { photos } from '@/lib/photos';
  * A photograph with its caption and credit.
  *
  * Looks the photo up by `id` in src/lib/photos.ts. Until a photo has been added
- * there, this shows a plain empty box that says so. `caption` says what the
- * photograph will show.
+ * there, it renders nothing, so no page ever shows an empty frame. `caption` says
+ * what the photograph shows.
  */
 export function FieldPhoto({
   id,
   caption,
-  aspect = '3/2',
   priority = false,
   className = '',
 }: {
   id: string;
   caption: string;
-  aspect?: string;
   priority?: boolean;
   className?: string;
 }) {
@@ -41,17 +39,6 @@ export function FieldPhoto({
     );
   }
 
-  return (
-    <figure className={className}>
-      <div
-        className="flex items-center justify-center bg-paper-deep"
-        style={{ aspectRatio: aspect }}
-        role="img"
-        aria-label={`Photo to be added: ${caption}`}
-      >
-        <span className="meta">Photo to be added</span>
-      </div>
-      <figcaption className="meta mt-2">{caption}</figcaption>
-    </figure>
-  );
+  // No photograph yet: show nothing, rather than an empty box that looks like an error.
+  return null;
 }

@@ -49,12 +49,11 @@ export function NewsletterForm({ tone = 'dark', layout = 'stacked' }: { tone?: '
           type="email"
           required
           autoComplete="email"
-          placeholder="you@example.com"
-          className={`field flex-1 ${dark ? 'field-dark' : ''}`}
+          placeholder="Your email address"
+          className="field flex-1"
         />
         <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-          <label htmlFor={`${id}-gotcha`}>Leave this empty</label>
-          <input id={`${id}-gotcha`} name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
+          <input name="_gotcha" type="text" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" />
         </div>
         <button
           type="submit"

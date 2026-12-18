@@ -27,7 +27,9 @@ export function FieldLog() {
               )}
             </p>
             <div className="md:col-span-9">
-              <h3 className="font-display text-xl font-bold leading-snug">{item.title}</h3>
+              <h3 className="font-display text-xl font-bold leading-snug">
+                <Link href={`/updates#${item.id}`} className="hover:underline hover:underline-offset-4">{item.title}</Link>
+              </h3>
               <p className="mt-1 max-w-2xl text-suba-muted">{item.description}</p>
             </div>
           </li>

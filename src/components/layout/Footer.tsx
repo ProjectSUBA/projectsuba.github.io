@@ -21,7 +21,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link href="/" className="mb-4 inline-flex items-center gap-3" aria-label="SUBA home">
-              <SubaLogo size={44} variant="white" alt="" />
+              <SubaLogo size={44} alt="" />
               <span className="font-display text-xl font-extrabold tracking-tight">SUBA</span>
             </Link>
             <p className="mb-5 max-w-sm text-[0.95rem] leading-relaxed text-white/85">

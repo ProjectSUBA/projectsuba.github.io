@@ -38,7 +38,7 @@ export default function UpdatesPage() {
         ) : (
           <ul className="divide-y divide-ink/15 border-y border-ink/15">
             {upcoming.map((item) => (
-              <li key={item.id} className="grid gap-1 py-5 md:grid-cols-12 md:gap-8">
+              <li key={item.id} id={item.id} className="grid scroll-mt-28 gap-1 py-5 md:grid-cols-12 md:gap-8">
                 <p className="meta md:col-span-3">
                   <time dateTime={item.date}>{formatDate(item.date)}</time>
                   {item.location && (
@@ -67,7 +67,7 @@ export default function UpdatesPage() {
               {log
                 .filter((n) => n.date.startsWith(year))
                 .map((item) => (
-                  <li key={item.id} className="grid gap-1 py-6 md:grid-cols-12 md:gap-8">
+                  <li key={item.id} id={item.id} className="grid scroll-mt-28 gap-1 py-6 md:grid-cols-12 md:gap-8">
                     <p className="meta md:col-span-3">
                       <time dateTime={item.date}>{formatDate(item.date)}</time>
                       <br />

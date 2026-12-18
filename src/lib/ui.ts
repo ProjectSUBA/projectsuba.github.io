@@ -53,3 +53,10 @@ export const wingText = {
   Symboh: 'text-blue-ink',
   Comma: 'text-green-ink',
 } as const;
+
+/** Shorten text to at most `max` characters at a word boundary, for meta descriptions. */
+export function shorten(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '')}…`;
+}

@@ -25,7 +25,7 @@ const publicSans = Public_Sans({
 
 const TITLE = 'SUBA: Sustainable Urban and Bioregional Action';
 const DESCRIPTION =
-  'A youth-led civic, environmental, research and community-action organisation based in Shillong, Meghalaya. Home to Symboh, the policy and research lab, and Comma, the circular economy initiative.';
+  'A youth-led environmental and research collective in Shillong, Meghalaya. Comma does the field work and Symboh does the research and policy.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

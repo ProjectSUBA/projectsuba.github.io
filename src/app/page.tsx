@@ -8,7 +8,7 @@ import { TakePart } from '@/components/home/TakePart';
 export const metadata: Metadata = {
   title: 'SUBA: Sustainable Urban and Bioregional Action',
   description:
-    'A youth-led collective in Shillong, Meghalaya, working on clean-ups, plantations and research. Home to Comma, the circular economy initiative, and Symboh, the policy and research lab.',
+    'A youth-led collective in Shillong, Meghalaya. Comma runs clean-ups and plantations. Symboh does the research and policy work.',
 };
 
 export default function HomePage() {

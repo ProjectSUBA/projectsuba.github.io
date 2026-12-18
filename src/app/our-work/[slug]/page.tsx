@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: PageProps) {
               ))}
             </div>
 
-            <FieldPhoto id={`project-${project.id}`} caption={project.place} aspect="21/9" className="mt-10" />
+            <FieldPhoto id={`project-${project.id}`} caption={project.place} className="mt-10" />
 
             {entries.length > 0 && (
               <div className="mt-14">

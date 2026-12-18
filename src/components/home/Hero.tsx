@@ -25,7 +25,7 @@ export function Hero() {
           </div>
           {hasPhoto && (
             <div className="lg:col-span-5">
-              <FieldPhoto id="hero" caption="SUBA volunteers in Shillong" aspect="4/5" priority />
+              <FieldPhoto id="hero" caption="SUBA volunteers in Shillong" priority />
             </div>
           )}
         </div>

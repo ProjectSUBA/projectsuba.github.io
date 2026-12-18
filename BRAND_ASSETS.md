@@ -50,7 +50,7 @@ The current card shows the logo, the name and tagline, and a dark green backgrou
 
 ## 4. Photographs
 
-The site is designed to work without photographs today and to improve the moment real ones arrive. Where a photograph belongs, the site shows a plain empty box that says **"Photo to be added"**. It never shows a fake or stock image.
+The site is designed to work without photographs today and to improve the moment real ones arrive. Where a photograph belongs, the site shows nothing until a real one is added. It never shows an empty frame, a fake image or a stock image.
 
 ### Adding a photo takes two steps
 
@@ -69,7 +69,7 @@ export const photos: Record<string, Photo> = {
 };
 ```
 
-No page needs editing. The empty frame is replaced by the photo, with its caption and credit, automatically.
+No page needs editing. The photo appears in its place, with its caption and credit, automatically.
 
 Always write a real `alt` description (what is in the photo, for people who cannot see it) and credit the photographer. The brand book requires credits.
 

@@ -414,7 +414,6 @@ export const fieldEntries: FieldEntry[] = [
     during: 'Volunteers sorting recovered waste by category for separation into recycling streams.',
     after: 'The same junction three hours later. Before and after shots are taken from the identical angle every time.',
     reflection: 'The difference in baseline waste between drive one and drive nine is the main thing. Less waste shows up between drives now, because residents nearby have started reporting dumping directly to us.',
-    credits: ['Photography: volunteer team'],
   },
   {
     id: 'mawkhar-plantation-day',
@@ -432,7 +431,6 @@ export const fieldEntries: FieldEntry[] = [
     during: 'A volunteer planting their first tree, briefed on depth and spacing beforehand.',
     after: 'Saplings staked and name-tagged for individual monitoring.',
     reflection: 'This was the first of four plantation days at the site. We log GPS coordinates for every sapling so survival can be tracked one by one rather than estimated.',
-    credits: ['Photography: volunteer team'],
   },
   {
     id: 'mawkhar-6month-followup',

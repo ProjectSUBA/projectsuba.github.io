@@ -1,8 +1,8 @@
 /**
  * Real photographs, in one place.
  *
- * Until a photo is added here, its slot on the site shows an honest empty frame
- * that says "Photograph to be added". To add one:
+ * Until a photo is added here, its slot on the site shows nothing at all (no empty
+ * frame). To add one:
  *   1. Save the image in public/images/ (about 1600px wide, under 300 KB).
  *   2. Add an entry below with the slot's key.
  * Nothing else needs editing: the page picks the photo up automatically.

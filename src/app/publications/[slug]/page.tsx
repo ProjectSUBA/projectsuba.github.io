@@ -5,8 +5,8 @@ import { publications } from '@/lib/data';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { ButtonLink } from '@/components/ui/ButtonLink';
-import { formatDate, hasDownload, hasFullText, readingMinutes } from '@/lib/ui';
-import { mailto } from '@/lib/site';
+import { formatDate, hasDownload, hasFullText, readingMinutes, shorten } from '@/lib/ui';
+import { SITE_URL, mailto } from '@/lib/site';
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!pub) return { title: 'Not found' };
   return {
     title: pub.title,
-    description: pub.summary,
-    openGraph: { type: 'article', title: pub.title, description: pub.summary, publishedTime: pub.date },
+    description: shorten(pub.summary),
+    openGraph: { type: 'article', title: pub.title, description: shorten(pub.summary), publishedTime: pub.date },
   };
 }
 
@@ -50,8 +50,25 @@ export default async function PublicationDetailPage({ params }: PageProps) {
     { label: 'This page', value: isSummary ? 'A summary of the full document' : 'The full text' },
   ];
 
+  // Structured data for search engines. Built only from constants in this repository.
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: pub.title,
+    description: pub.summary,
+    datePublished: pub.date,
+    author: { '@type': 'Organization', name: pub.author },
+    publisher: { '@type': 'Organization', name: 'SUBA', url: SITE_URL },
+    about: { '@type': 'Place', name: 'Shillong, Meghalaya' },
+    mainEntityOfPage: `${SITE_URL}/publications/${pub.slug}/`,
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c') }}
+      />
       <PageHeader compact title={pub.title} meta={`${pub.category} by ${pub.author}, ${formatDate(pub.date)}`} />
 
       <Section>

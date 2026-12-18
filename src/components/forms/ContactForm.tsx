@@ -58,7 +58,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="contact-email" className="field-label">Email</label>
-          <input id="contact-email" name="email" type="email" required autoComplete="email" className="field" placeholder="you@example.com" />
+          <input id="contact-email" name="email" type="email" required autoComplete="email" className="field" />
         </div>
       </div>
 
@@ -78,8 +78,7 @@ export function ContactForm() {
 
       {/* Honeypot field for spam bots. Hidden from people and assistive tech. */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-        <label htmlFor="contact-gotcha">Leave this empty</label>
-        <input id="contact-gotcha" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
+        <input name="_gotcha" type="text" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" />
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
