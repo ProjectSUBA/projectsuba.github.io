@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function OurWorkPage() {
   return (
     <>
-      <PageHeader title="Our work">
+      <PageHeader title="Our work" variant="yellow">
         Four projects, all in Shillong so far. Each has its own page with what we did, what we counted and what we found.
       </PageHeader>
 

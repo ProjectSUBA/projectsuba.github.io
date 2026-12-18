@@ -54,6 +54,7 @@ Find the `projects` list:
   id: 'your-project-id',
   title: 'Name of the project',
   wing: 'Comma',
+  tone: 'green',
   place: 'Where it happens',
   since: 'January 2026',
   status: 'Active',
@@ -72,6 +73,7 @@ Find the `projects` list:
 
 - `id` becomes the page address, so use lowercase words separated by hyphens.
 - `wing` is `'Comma'` or `'Symboh'`. `status` is `'Active'`, `'Planned'` or `'Completed'`.
+- `tone` is the colour of the project's band on the homepage and of its page header. Use `'yellow'`, `'green'`, `'blue'` or `'orange'`, the four colours of the SUBA logo. Give each project a different one.
 - **Every fact needs a `note` saying what it counts and which dates it covers.** This is how the site avoids vague claims: a number for one drive is never presented as a total.
 - `publicationSlugs` is optional. It links to publications.
 

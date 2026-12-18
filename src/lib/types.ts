@@ -1,5 +1,8 @@
 // Types for the SUBA website
 
+/** The four colours of the SUBA logo, used to tell the projects apart. */
+export type ProjectTone = 'yellow' | 'green' | 'blue' | 'orange';
+
 export type Wing = 'SUBA' | 'Symboh' | 'Comma';
 
 export interface Publication {
@@ -43,6 +46,8 @@ export interface Project {
   id: string;
   title: string;
   wing: 'Symboh' | 'Comma';
+  /** Colour from the logo, shown on this project's band and page header. */
+  tone: ProjectTone;
   place: string;
   since: string;
   status: 'Active' | 'Planned' | 'Completed';

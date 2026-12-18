@@ -26,7 +26,7 @@ const partnerLink = mailto(
 export default function GetInvolvedPage() {
   return (
     <>
-      <PageHeader title="Get involved">
+      <PageHeader title="Get involved" variant="orange">
         You can volunteer, collaborate on research or partner with us. Email whichever fits and we will reply.
       </PageHeader>
 
