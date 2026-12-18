@@ -1,12 +1,10 @@
 import type {
   FieldEntry,
-  LedgerItem,
   NewsItem,
   Programme,
   Project,
   Publication,
   TeamMember,
-  ValueItem,
 } from '@/lib/types';
 
 /* ------------------------------------------------------------------ *
@@ -83,20 +81,20 @@ export const publications: Publication[] = [
       {
         heading: 'Why we mapped this',
         paragraphs: [
-          'Most policy conversations about waste management in Shillong start from the assumption that an informal recovery economy does not exist, or is too fragmented to engage with. Our fieldwork found the opposite: a functioning, if invisible, network of waste pickers, scrap dealers and small recycling operators already recovering a meaningful share of the city’s plastic waste, without any institutional support.',
+          'Most policy conversations about waste management in Shillong start from the assumption that an informal recovery economy does not exist, or is too fragmented to engage with. Our fieldwork found the opposite: a functioning, if invisible, network of waste pickers, scrap dealers and small recycling operators already recovering a large share of the city’s plastic waste, without any institutional support.',
         ],
       },
       {
         heading: 'The network we found',
         paragraphs: [
           'Over four months, our researchers interviewed waste pickers and scrap dealers across six collection points in Greater Shillong, tracing where plastic actually goes after it leaves a household bin. We found a multi-tier system: individual collectors sell to neighbourhood aggregators, who sell to larger scrap dealers, who in turn sell sorted plastic to recyclers, some local and some as far as Guwahati.',
-          'This system recovers real volume. But it operates with no safety equipment, no price stability and no formal recognition, leaving collectors vulnerable and the system itself fragile.',
+          'This system recovers a lot of plastic. But it operates with no safety equipment, no price stability and no formal recognition, leaving collectors vulnerable and the system itself fragile.',
         ],
       },
       {
         heading: 'What integration could look like',
         paragraphs: [
-          'We do not recommend replacing this network. We recommend strengthening it. Formal recognition, basic safety equipment and a stable price floor for recovered plastic would meaningfully improve both recovery volume and the lives of the people doing this work. The full paper includes a proposed pilot structure modelled on similar interventions in other Northeastern cities.',
+          'We do not recommend replacing this network. We recommend strengthening it. Formal recognition, basic safety equipment and a stable price floor for recovered plastic would improve both how much is recovered and the lives of the people doing this work. The full paper includes a proposed pilot structure modelled on similar interventions in other Northeastern cities.',
         ],
       },
     ],
@@ -160,7 +158,7 @@ export const publications: Publication[] = [
       {
         heading: 'Ward 16, so far',
         paragraphs: [
-          'Our Ward 16 clean-up series has now run for six drives since January 2024, with a growing crew of regular volunteers and one junction that genuinely looks different than it did a year ago. The people who live near that junction have started reporting illegal dumping to us directly, which feels like the actual win, more than any kilogram count.',
+          'Our Ward 16 clean-up series has now run for six drives since January 2024, with a growing crew of regular volunteers and one junction that looks very different from a year ago. The people who live near that junction have started reporting illegal dumping to us directly, which feels like the actual win, more than any kilogram count.',
         ],
       },
       {
@@ -205,6 +203,7 @@ export const projects: Project[] = [
     since: 'January 2024',
     status: 'Active',
     summary: 'Community clean-up drives at a junction in Ward 16, about one every two months.',
+    result: `${F.wasteKg} of waste collected over ${F.drives} drives, January 2024 to May 2025.`,
     description: [
       'The Ward 16 series started in January 2024. A drive takes place roughly every two months: volunteers collect waste at the junction, sort it by type, and photograph the site from the same angle before and after.',
       `By May 2025 there had been ${F.drives} drives and ${F.wasteKg} of waste collected. People who live near the junction have started reporting illegal dumping to us directly, which we count as a result too.`,
@@ -224,6 +223,7 @@ export const projects: Project[] = [
     since: 'September 2024',
     status: 'Active',
     summary: 'Reforestation with native Khasi Hills species, with every sapling tagged and tracked.',
+    result: `${F.saplings} saplings planted. ${F.survival} of the first ${F.firstCohort} were alive at six months.`,
     description: [
       `The first plantation day was on 14 September 2024, when 28 volunteers planted ${F.firstCohort} saplings of four native species, many of them first-time planters. Three more plantation days followed, bringing the total to ${F.saplings} saplings.`,
       `Each sapling is staked, name-tagged and logged with GPS coordinates, so survival can be checked sapling by sapling. At the six-month check on 14 March 2025, ${F.survival} of the first ${F.firstCohort} were alive.`,
@@ -243,6 +243,7 @@ export const projects: Project[] = [
     since: 'November 2024',
     status: 'Active',
     summary: 'A six-session environmental module built around the Khasi Hills, piloted in one school.',
+    result: `${F.surveyed} students surveyed in six schools. The pilot ran with ${F.pilot} students in one school.`,
     description: [
       `Symboh surveyed ${F.surveyed} students across six Shillong schools and found that environmental education is mostly generic, with little link to Khasi ecology or local land practices. In response we wrote a six-session module and piloted it with ${F.pilot} students in one school in November 2024.`,
       'Teacher feedback on the pilot was positive. The full report includes the session plans and the pilot evaluation.',
@@ -261,6 +262,7 @@ export const projects: Project[] = [
     since: 'October 2024',
     status: 'Active',
     summary: 'Field research on how people get around Shillong and where the system fails them.',
+    result: `${F.wards} wards surveyed between October 2024 and February 2025. The findings went to the Shillong Municipal Board in March 2025.`,
     description: [
       `Between October 2024 and February 2025 our researchers surveyed ${F.wards} wards, combining traffic counts, commuter interviews and route-time logging. The findings became a policy brief, which was submitted to the Shillong Municipal Board in March 2025.`,
       'The study is ongoing.',
@@ -311,14 +313,6 @@ export const commaProgrammes: Programme[] = [
     context: 'community skill-building',
     description: 'Hands-on workshops turning recovered materials into usable products.',
   },
-];
-
-/** The numbers shown on the homepage. Each says what it counts and when. */
-export const ledger: LedgerItem[] = [
-  { value: F.wasteKg, label: 'Waste collected', note: `Total across ${F.drives} Ward 16 drives, January 2024 to May 2025.`, href: '/our-work/ward16-cleanup' },
-  { value: F.saplings, label: 'Saplings planted', note: `At Mawkhar, across four plantation days. ${F.survival} of the first ${F.firstCohort} were alive at six months.`, href: '/our-work/mawkhar-plantation' },
-  { value: F.surveyed, label: 'Students surveyed', note: `In six Shillong schools, for our education report. The pilot module was taught to ${F.pilot} students in one school.`, href: '/our-work/symboh-schools' },
-  { value: F.wards, label: 'Wards surveyed', note: 'For the mobility study, October 2024 to February 2025.', href: '/our-work/shillong-mobility-study' },
 ];
 
 export const newsItems: NewsItem[] = [
@@ -382,21 +376,12 @@ export const symbohResearchAreas = [
   { title: 'Policy and governance', description: 'Policy briefs, submissions and dialogue with government bodies.' },
 ];
 
-/** What Symboh commits to. These are standards we hold ourselves to, not claims about every document so far. */
+/** How Symboh works, as plain commitments. These are standards we hold ourselves to, not claims about every document so far. */
 export const symbohMethods = [
-  { title: 'Primary data first', body: 'We collect our own data before we cite anyone else’s.' },
-  { title: 'Show the method', body: 'Each publication should say how its data was collected, so readers can judge the findings for themselves.' },
-  { title: 'Check with the community', body: 'We share findings with the communities they describe before we publish.' },
-  { title: 'Free to read', body: 'Our research is free to read online. Meghalaya’s problems should not sit behind a paywall.' },
-];
-
-/** The five qualities SUBA tries to hold to. Shown on the About page. */
-export const values: ValueItem[] = [
-  { trait: 'Rooted', description: 'In the land, language and people of Meghalaya.' },
-  { trait: 'Purposeful', description: 'Deliberate, and never rushed, generic or borrowed.' },
-  { trait: 'Hopeful', description: 'Acting on real problems without sliding into doom.' },
-  { trait: 'Community-first', description: 'We credit, we include, and we decide together.' },
-  { trait: 'Action-oriented', description: 'Real work over mission statements.' },
+  'We collect our own data before we cite anyone else’s.',
+  'Each publication should say how its data was collected, so readers can judge the findings for themselves.',
+  'We share findings with the communities they describe before we publish them.',
+  'Our research is free to read online, because Meghalaya’s problems should not sit behind a paywall.',
 ];
 
 /**
@@ -428,7 +413,7 @@ export const fieldEntries: FieldEntry[] = [
     before: 'Accumulated waste at the junction, photographed the same morning.',
     during: 'Volunteers sorting recovered waste by category for separation into recycling streams.',
     after: 'The same junction three hours later. Before and after shots are taken from the identical angle every time.',
-    reflection: 'The difference in baseline waste between drive one and drive nine is the real story. Less waste shows up between drives now, because residents nearby have started reporting dumping directly to us.',
+    reflection: 'The difference in baseline waste between drive one and drive nine is the main thing. Less waste shows up between drives now, because residents nearby have started reporting dumping directly to us.',
     credits: ['Photography: volunteer team'],
   },
   {

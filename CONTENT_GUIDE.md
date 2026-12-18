@@ -58,6 +58,7 @@ Find the `projects` list:
   since: 'January 2026',
   status: 'Active',
   summary: 'One sentence, shown in lists.',
+  result: 'One plain sentence saying what it has achieved so far, with dates.',
   description: [
     'First paragraph for the project page.',
     'A second paragraph, if you want one.',
@@ -218,7 +219,7 @@ The photo is optional. Only add people who have agreed to be listed.
 
 - `commaProgrammes`: the programme list on the Comma page. A programme with `projectId` links to that project's page.
 - `symbohResearchAreas`, `symbohMethods`: the lists on the Symboh page.
-- `values`: the five values on the About page.
+- The About page's text, including what SUBA tries to hold to, is in `src/app/about/page.tsx`.
 
 ---
 
@@ -236,7 +237,7 @@ The photo is optional. Only add people who have agreed to be listed.
 
 Open the file, use Find (`Ctrl+F`) to locate a few words of the sentence, and edit the text between `>` and `<`. Leave anything that looks like `className="..."` alone: that is formatting.
 
-**On voice.** Write the way a person at SUBA would explain it to someone new: direct, specific and concrete. A heading can just say what the section is ("Our work", "Updates"). Keep a memorable line where it earns its place, but not in every section.
+**On voice.** Write the way a person at SUBA would explain it to someone new: direct, specific and concrete, in full sentences. A heading can just say what the section is ("Our work", "Updates"). Avoid slogans in every section, short punchy fragments, and words like "real", "meaningful" and "genuine".
 
 ---
 

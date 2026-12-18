@@ -44,13 +44,13 @@ All are wired up in `src/app/layout.tsx`. The icon links carry `?v=2`: browsers 
 
 `public/images/og-image.png` (1200 x 630) appears when a link to the site is shared on WhatsApp, Instagram, X, LinkedIn, Facebook or iMessage. It is set in `layout.tsx`.
 
-The current card shows the logo, the name and tagline, and a contour-line motif on dark green. To replace it with a photo-based card: design a 1200 x 630 image with the logo and a strong photograph, keep text large and high-contrast, export as PNG, and overwrite the file. Messaging apps cache these, so a new image can take a while to appear for links that were shared earlier.
+The current card shows the logo, the name and tagline, and a dark green background. To replace it with a photo-based card: design a 1200 x 630 image with the logo and a strong photograph, keep text large and high-contrast, export as PNG, and overwrite the file. Messaging apps cache these, so a new image can take a while to appear for links that were shared earlier.
 
 ---
 
 ## 4. Photographs
 
-The site is designed to work without photographs today and to improve the moment real ones arrive. Where a photograph belongs, the site shows an honest empty frame with crop marks that says **"Photograph to be added"**. It never shows a fake or stock image.
+The site is designed to work without photographs today and to improve the moment real ones arrive. Where a photograph belongs, the site shows a plain empty box that says **"Photo to be added"**. It never shows a fake or stock image.
 
 ### Adding a photo takes two steps
 

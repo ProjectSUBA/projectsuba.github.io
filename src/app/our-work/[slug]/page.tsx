@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
-import { Tag } from '@/components/ui/Tag';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { FieldPhoto } from '@/components/ui/FieldPhoto';
 import { fieldEntries, newsItems, projects, publications } from '@/lib/data';
@@ -39,18 +38,14 @@ export default async function ProjectPage({ params }: PageProps) {
 
   return (
     <>
-      <PageHeader
-        label={`${project.wing} · ${project.status}`}
-        title={project.title}
-        meta={`${project.place} · since ${project.since}`}
-      >
+      <PageHeader title={project.title} meta={`${project.place}. Since ${project.since}. Part of ${project.wing}.`}>
         {project.summary}
       </PageHeader>
 
-      <Section tone="white">
+      <Section>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
-            <div className="space-y-5 text-[1.0625rem] leading-[1.75]">
+            <div className="max-w-2xl space-y-5">
               {project.description.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -60,45 +55,35 @@ export default async function ProjectPage({ params }: PageProps) {
 
             {entries.length > 0 && (
               <div className="mt-14">
-                <h2 className="mb-2 border-t-2 border-ink pt-3 font-display text-3xl font-bold">Field log</h2>
-                <p className="mb-8 text-suba-muted">Dated records from the site, oldest first.</p>
-                <div className="space-y-12">
+                <h2 className="font-display text-3xl font-bold">Field log</h2>
+                <p className="mt-2 text-suba-muted">Dated records from the site, oldest first.</p>
+                <div className="mt-8 space-y-12">
                   {entries.map((entry) => (
-                    <article key={entry.id} aria-labelledby={`entry-${entry.id}`}>
-                      <p className="label-mono text-suba-muted">
-                        <time dateTime={entry.date}>{formatDate(entry.date)}</time> · {entry.location}
+                    <article key={entry.id} aria-labelledby={`entry-${entry.id}`} className="border-t border-ink/15 pt-6">
+                      <p className="meta">
+                        <time dateTime={entry.date}>{formatDate(entry.date)}</time>, {entry.location}
                       </p>
-                      <h3 id={`entry-${entry.id}`} className="mt-2 font-display text-2xl font-bold">{entry.title}</h3>
-                      <p className="mt-2 max-w-2xl leading-relaxed text-suba-muted">{entry.summary}</p>
+                      <h3 id={`entry-${entry.id}`} className="mt-1 font-display text-2xl font-bold">{entry.title}</h3>
+                      <p className="mt-2 max-w-2xl text-suba-muted">{entry.summary}</p>
+                      <p className="mt-3 font-medium">{entry.stats.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(', ')}</p>
 
-                      <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3 border-y border-ink/30 py-4">
-                        {entry.stats.map((s) => (
-                          <div key={s.label} className="flex flex-col">
-                            <dt className="label-mono order-2 text-suba-muted">{s.label}</dt>
-                            <dd className="order-1 font-display text-2xl font-bold leading-tight">{s.value}</dd>
-                          </div>
-                        ))}
+                      <dl className="mt-4 max-w-2xl space-y-2">
+                        <div>
+                          <dt className="inline font-semibold">Before: </dt>
+                          <dd className="inline">{entry.before}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline font-semibold">During: </dt>
+                          <dd className="inline">{entry.during}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline font-semibold">After: </dt>
+                          <dd className="inline">{entry.after}</dd>
+                        </div>
                       </dl>
 
-                      <dl className="mt-5 space-y-3 text-[0.95rem] leading-relaxed">
-                        {(
-                          [
-                            ['Before', entry.before],
-                            ['During', entry.during],
-                            ['After', entry.after],
-                          ] as const
-                        ).map(([term, text]) => (
-                          <div key={term} className="grid gap-1 sm:grid-cols-12 sm:gap-4">
-                            <dt className="label-mono pt-1 text-suba-muted sm:col-span-2">{term}</dt>
-                            <dd className="sm:col-span-10">{text}</dd>
-                          </div>
-                        ))}
-                      </dl>
-
-                      {entry.reflection && (
-                        <p className="mt-5 max-w-2xl border-l-4 border-mikado pl-4 font-display text-[1.05rem] italic leading-relaxed">{entry.reflection}</p>
-                      )}
-                      {entry.credits && <p className="label-mono mt-4 text-suba-muted">{entry.credits.join(' · ')}</p>}
+                      {entry.reflection && <p className="mt-4 max-w-2xl text-suba-muted">{entry.reflection}</p>}
+                      {entry.credits && <p className="meta mt-3">{entry.credits.join(', ')}</p>}
                     </article>
                   ))}
                 </div>
@@ -108,28 +93,24 @@ export default async function ProjectPage({ params }: PageProps) {
 
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <h2 className="label-mono border-t-2 border-ink pt-3">What we counted</h2>
-              <dl>
+              <h2 className="font-display text-xl font-bold">What we counted</h2>
+              <dl className="mt-3 divide-y divide-ink/15 border-y border-ink/15">
                 {project.facts.map((fact) => (
-                  <div key={fact.label} className="flex flex-col border-b border-ink/25 py-4">
-                    <dt className="label-mono order-2 mt-2 text-suba-muted">{fact.label}</dt>
-                    <dd className="order-1 font-display text-4xl font-bold leading-none tracking-[-0.02em]">{fact.value}</dd>
-                    <dd className="order-3 mt-1 text-[0.9rem] leading-snug text-suba-muted">{fact.note}</dd>
+                  <div key={fact.label} className="py-3">
+                    <dt className="meta">{fact.label}</dt>
+                    <dd className="font-display text-2xl font-bold">{fact.value}</dd>
+                    <dd className="meta">{fact.note}</dd>
                   </div>
                 ))}
               </dl>
 
               {related.length > 0 && (
                 <div className="mt-8">
-                  <h2 className="label-mono border-t-2 border-ink pt-3">Read more</h2>
-                  <ul>
+                  <h2 className="font-display text-xl font-bold">Read more</h2>
+                  <ul className="mt-3 divide-y divide-ink/15 border-y border-ink/15">
                     {related.map((pub) => (
-                      <li key={pub.id} className="border-b border-ink/25 py-3">
-                        {hasFullText(pub) ? (
-                          <Link href={`/publications/${pub.slug}`} className="font-display font-semibold leading-snug hover:underline">{pub.title}</Link>
-                        ) : (
-                          <span className="font-display font-semibold leading-snug">{pub.title}</span>
-                        )}
+                      <li key={pub.id} className="py-3 font-medium">
+                        {hasFullText(pub) ? <Link href={`/publications/${pub.slug}`} className="hover:underline">{pub.title}</Link> : pub.title}
                       </li>
                     ))}
                   </ul>
@@ -138,11 +119,11 @@ export default async function ProjectPage({ params }: PageProps) {
 
               {updates.length > 0 && (
                 <div className="mt-8">
-                  <h2 className="label-mono border-t-2 border-ink pt-3">Updates</h2>
-                  <ul>
+                  <h2 className="font-display text-xl font-bold">Updates</h2>
+                  <ul className="mt-3 divide-y divide-ink/15 border-y border-ink/15">
                     {updates.map((u) => (
-                      <li key={u.id} className="border-b border-ink/25 py-3 text-[0.925rem]">
-                        <span className="label-mono block text-suba-muted">{formatDate(u.date, 'short')}</span>
+                      <li key={u.id} className="py-3">
+                        <span className="meta block">{formatDate(u.date, 'short')}</span>
                         {u.title}
                       </li>
                     ))}
@@ -156,12 +137,9 @@ export default async function ProjectPage({ params }: PageProps) {
 
       <Section tone="deep">
         <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-3">
-            <Tag tone={project.wing === 'Symboh' ? 'blue' : 'green'}>{project.wing}</Tag>
-            <h2 className="font-display text-2xl font-bold">Want to help with this?</h2>
-          </div>
+          <h2 className="font-display text-2xl font-bold">Want to help with this?</h2>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={project.wing === 'Comma' ? '/get-involved#volunteer' : '/get-involved#collaborate'} arrow>
+            <ButtonLink href={project.wing === 'Comma' ? '/get-involved#volunteer' : '/get-involved#collaborate'}>
               {project.wing === 'Comma' ? 'Volunteer' : 'Collaborate'}
             </ButtonLink>
             <ButtonLink href="/our-work" variant="outline">All projects</ButtonLink>

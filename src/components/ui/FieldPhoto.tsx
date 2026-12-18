@@ -2,11 +2,11 @@ import Image from 'next/image';
 import { photos } from '@/lib/photos';
 
 /**
- * A photograph with its caption and credit, like a figure in a field report.
+ * A photograph with its caption and credit.
  *
- * Looks the photo up by `id` in src/lib/photos.ts. When no photo has been added
- * yet it shows an honest empty frame, marked with crop marks, that says so.
- * `caption` describes what the photograph will show.
+ * Looks the photo up by `id` in src/lib/photos.ts. Until a photo has been added
+ * there, this shows a plain empty box that says so. `caption` says what the
+ * photograph will show.
  */
 export function FieldPhoto({
   id,
@@ -34,8 +34,8 @@ export function FieldPhoto({
           priority={priority}
           style={{ width: '100%', height: 'auto' }}
         />
-        <figcaption className="mt-2 text-[0.8rem] leading-snug text-suba-muted">
-          {caption} <span className="label-mono ml-1 whitespace-nowrap">{photo.credit}</span>
+        <figcaption className="meta mt-2">
+          {caption} ({photo.credit})
         </figcaption>
       </figure>
     );
@@ -44,19 +44,14 @@ export function FieldPhoto({
   return (
     <figure className={className}>
       <div
-        className="relative flex items-center justify-center border border-ink/30 bg-paper-deep"
+        className="flex items-center justify-center bg-paper-deep"
         style={{ aspectRatio: aspect }}
         role="img"
-        aria-label={`Photograph to be added: ${caption}`}
+        aria-label={`Photo to be added: ${caption}`}
       >
-        {/* Crop marks in the four corners */}
-        <span className="absolute left-2 top-2 h-4 w-4 border-l-2 border-t-2 border-ink/50" aria-hidden="true" />
-        <span className="absolute right-2 top-2 h-4 w-4 border-r-2 border-t-2 border-ink/50" aria-hidden="true" />
-        <span className="absolute bottom-2 left-2 h-4 w-4 border-b-2 border-l-2 border-ink/50" aria-hidden="true" />
-        <span className="absolute bottom-2 right-2 h-4 w-4 border-b-2 border-r-2 border-ink/50" aria-hidden="true" />
-        <span className="label-mono text-suba-muted">Photograph to be added</span>
+        <span className="meta">Photo to be added</span>
       </div>
-      <figcaption className="mt-2 text-[0.8rem] leading-snug text-suba-muted">{caption}</figcaption>
+      <figcaption className="meta mt-2">{caption}</figcaption>
     </figure>
   );
 }

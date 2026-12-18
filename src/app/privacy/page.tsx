@@ -26,7 +26,7 @@ const sections = [
   {
     title: 'How we use it',
     body: [
-      'To reply to you, to send the Field Letter if you signed up, and to coordinate volunteers who ask to take part. We do not sell your details and we do not share them with other organisations.',
+      'We use it to reply to you, to send the Field Letter if you signed up, and to coordinate volunteers who ask to take part. We do not sell your details or share them with other organisations.',
     ],
   },
   {
@@ -52,22 +52,22 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <PageHeader label="Privacy" title="Privacy">
-        The short version: we collect only what you choose to send us, and we use it only to talk to you.
+      <PageHeader title="Privacy">
+        We collect only what you choose to send us, and we use it only to talk to you.
       </PageHeader>
-      <Section tone="white">
-        <div className="max-w-2xl space-y-10">
+      <Section>
+        <div className="max-w-2xl space-y-9">
           {sections.map((section) => (
             <div key={section.title}>
-              <h2 className="mb-3 border-t-2 border-ink pt-3 font-display text-2xl font-bold">{section.title}</h2>
-              <div className="space-y-3 leading-relaxed text-suba-muted">
+              <h2 className="mb-2 font-display text-2xl font-bold">{section.title}</h2>
+              <div className="space-y-3 text-suba-muted">
                 {section.body.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
             </div>
           ))}
-          <p className="label-mono text-suba-muted">Last updated 11 November 2026</p>
+          <p className="meta">Last updated 18 December 2026.</p>
         </div>
       </Section>
     </>

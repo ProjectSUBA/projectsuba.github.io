@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PublicationsPage() {
   return (
     <>
-      <PageHeader label="Publications" title="Publications">
+      <PageHeader title="Publications">
         Policy briefs, research papers, reports and newsletters. Some are online in full and some as summaries of a longer document, and each says which.
       </PageHeader>
       {/* Reading the URL filters needs a Suspense boundary in a static export. The

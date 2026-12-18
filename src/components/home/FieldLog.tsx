@@ -8,27 +8,31 @@ export function FieldLog() {
   const latest = [...newsItems].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   return (
-    <Section tone="paper" labelledBy="log-heading">
+    <Section labelledBy="log-heading">
       <SectionHead
-        label="Updates"
-        aside={<Link href="/updates" className="underline underline-offset-4 hover:bg-mikado">All updates →</Link>}
         title="Recent updates"
         id="log-heading"
+        aside={<Link href="/updates" className="underline underline-offset-4 hover:text-green-ink">All updates</Link>}
       />
-      <ol className="border-t border-ink/30">
+      <ul className="divide-y divide-ink/15 border-y border-ink/15">
         {latest.map((item) => (
-          <li key={item.id} className="grid gap-1 border-b border-ink/30 py-5 sm:grid-cols-12 sm:gap-6">
-            <time dateTime={item.date} className="label-mono pt-1 text-suba-muted sm:col-span-3">
-              {formatDate(item.date)}
-            </time>
-            <div className="sm:col-span-9">
+          <li key={item.id} className="grid gap-1 py-5 md:grid-cols-12 md:gap-8">
+            <p className="meta md:col-span-3">
+              <time dateTime={item.date}>{formatDate(item.date)}</time>
+              {item.location && (
+                <>
+                  <br />
+                  {item.location}
+                </>
+              )}
+            </p>
+            <div className="md:col-span-9">
               <h3 className="font-display text-xl font-bold leading-snug">{item.title}</h3>
-              <p className="mt-1 max-w-2xl text-[0.975rem] leading-relaxed text-suba-muted">{item.description}</p>
-              {item.location && <p className="label-mono mt-2 text-suba-muted">{item.location}</p>}
+              <p className="mt-1 max-w-2xl text-suba-muted">{item.description}</p>
             </div>
           </li>
         ))}
-      </ol>
+      </ul>
     </Section>
   );
 }

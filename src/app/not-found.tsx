@@ -8,11 +8,10 @@ export default function NotFound() {
   return (
     <PageHeader
       variant="green"
-      label="Error 404"
       title="Page not found"
       actions={
         <>
-          <ButtonLink href="/" variant="gold" arrow>Back to the homepage</ButtonLink>
+          <ButtonLink href="/" variant="gold">Back to the homepage</ButtonLink>
           <ButtonLink href="/our-work" variant="ghost">See our work</ButtonLink>
         </>
       }

@@ -60,25 +60,22 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed left-0 right-0 top-0 z-50 border-b-2 border-ink bg-paper">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <header className="fixed left-0 right-0 top-0 z-50 border-b border-ink/15 bg-white">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between lg:h-[4.5rem]">
             <Link href="/" className="flex items-center gap-2.5" aria-label="SUBA home">
               <SubaLogo size={38} alt="" />
-              <div className="hidden sm:block">
-                <div className="font-display text-base font-bold leading-none tracking-[0.12em] text-ink">SUBA</div>
-                <div className="label-mono mt-1 leading-none text-suba-muted">Shillong · Meghalaya</div>
-              </div>
+              <span className="font-display text-xl font-extrabold tracking-tight text-ink">SUBA</span>
             </Link>
 
-            <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
+            <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={isActive(link.href) ? 'page' : undefined}
-                  className={`px-3 py-1.5 text-[0.875rem] font-medium transition-colors ${
-                    isActive(link.href) ? 'bg-mikado text-forest' : 'text-ink hover:bg-paper-deep'
+                  className={`px-3 py-1.5 text-[0.95rem] transition-colors hover:text-green-ink ${
+                    isActive(link.href) ? 'font-semibold underline decoration-2 underline-offset-[10px]' : 'font-medium'
                   }`}
                 >
                   {link.label}
@@ -87,7 +84,7 @@ export function Header() {
               <Link
                 href="/contact"
                 aria-current={pathname === '/contact' ? 'page' : undefined}
-                className="ml-3 border-2 border-forest bg-forest px-4 py-1.5 text-[0.875rem] font-semibold text-white transition-colors hover:bg-ink hover:border-ink"
+                className="ml-3 border border-forest bg-forest px-4 py-1.5 text-[0.95rem] font-semibold text-white transition-colors hover:border-ink hover:bg-ink"
               >
                 Contact
               </Link>
@@ -97,7 +94,7 @@ export function Header() {
               ref={toggleRef}
               type="button"
               onClick={() => setOpenPath(mobileOpen ? null : pathname)}
-              className="p-2 xl:hidden"
+              className="p-2 lg:hidden"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
@@ -117,7 +114,7 @@ export function Header() {
         </div>
       </header>
 
-      {mobileOpen && <div className="fixed inset-0 z-40 bg-ink/50 xl:hidden" onClick={closeMenu} aria-hidden="true" />}
+      {mobileOpen && <div className="fixed inset-0 z-40 bg-ink/50 lg:hidden" onClick={closeMenu} aria-hidden="true" />}
 
       {/* `inert` while closed keeps the menu out of the tab order and the
           accessibility tree, so keyboard users never land on hidden links. */}
@@ -128,15 +125,15 @@ export function Header() {
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className={`fixed bottom-0 right-0 top-0 z-50 w-[290px] border-l-2 border-ink bg-paper transition-transform duration-200 ease-out xl:hidden ${
+        className={`fixed bottom-0 right-0 top-0 z-50 w-[290px] bg-white transition-transform duration-200 ease-out lg:hidden ${
           mobileOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="flex h-full flex-col">
-          <div className="flex items-center justify-between border-b-2 border-ink p-5">
+          <div className="flex items-center justify-between border-b border-ink/15 p-5">
             <Link href="/" className="flex items-center gap-2" onClick={closeMenu}>
               <SubaLogo size={32} alt="" />
-              <span className="font-display text-[0.95rem] font-bold tracking-[0.12em]">SUBA</span>
+              <span className="font-display text-lg font-extrabold tracking-tight">SUBA</span>
             </Link>
             <button type="button" onClick={closeMenu} className="p-1" aria-label="Close menu">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -152,21 +149,19 @@ export function Header() {
                 href={link.href}
                 onClick={closeMenu}
                 aria-current={isActive(link.href) ? 'page' : undefined}
-                className={`border-b border-ink/20 px-1 py-3.5 font-display text-xl font-semibold ${
-                  isActive(link.href) ? 'text-green-ink' : 'text-ink'
-                }`}
+                className={`border-b border-ink/15 px-1 py-3.5 font-display text-xl ${isActive(link.href) ? 'font-extrabold text-green-ink' : 'font-bold text-ink'}`}
               >
                 {link.label}
               </Link>
             ))}
-            <Link href="/contact" onClick={closeMenu} className="mt-5 border-2 border-forest bg-forest px-4 py-3 text-center text-sm font-semibold text-white">
+            <Link href="/contact" onClick={closeMenu} className="mt-5 border border-forest bg-forest px-4 py-3 text-center text-[0.95rem] font-semibold text-white">
               Contact
             </Link>
           </nav>
 
-          <div className="border-t-2 border-ink p-5">
-            <p className="label-mono text-suba-muted">Shillong · Meghalaya · India</p>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-1 block break-all text-xs underline">
+          <div className="border-t border-ink/15 p-5">
+            <p className="meta">Shillong, Meghalaya</p>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="meta mt-1 block break-all underline">
               {CONTACT_EMAIL}
             </a>
           </div>

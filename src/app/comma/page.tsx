@@ -3,8 +3,7 @@ import Link from 'next/link';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section, SectionHead } from '@/components/ui/Section';
 import { ButtonLink } from '@/components/ui/ButtonLink';
-import { Tag } from '@/components/ui/Tag';
-import { commaProgrammes, publications } from '@/lib/data';
+import { commaProgrammes, projects, publications } from '@/lib/data';
 import { formatDate, hasFullText } from '@/lib/ui';
 
 export const metadata: Metadata = {
@@ -14,88 +13,72 @@ export const metadata: Metadata = {
 };
 
 const commaPublications = publications.filter((p) => p.wing === 'Comma');
-
-const tally = [
-  { value: '847 kg', label: 'of waste collected', note: 'Across 9 Ward 16 drives, January 2024 to May 2025.' },
-  { value: '312', label: 'saplings planted', note: 'At Mawkhar, across four plantation days.' },
-  { value: '9', label: 'clean-up drives', note: 'At the Ward 16 junction, roughly one every two months.' },
-];
-
-const cycle = [
-  { title: 'Recover', body: 'What enters the waste stream is tracked, collected and sorted.' },
-  { title: 'Process', body: 'Material goes to reuse, upcycling or recycling, not landfill.' },
-  { title: 'Return', body: 'Value goes back to the community as products, skills and cleaner spaces.' },
-  { title: 'Report', body: 'Every drive is written up with numbers, so the impact can be checked.' },
-];
+const commaProjects = projects.filter((p) => p.wing === 'Comma');
 
 export default function CommaPage() {
   return (
     <>
-      <PageHeader variant="comma" label="Comma · SUBA’s circular economy initiative" title={<mark>Comma</mark>}>
-        Clean-ups, plantations and plastic recovery in Shillong, with every drive counted and written up afterwards.
+      <PageHeader variant="green" title="Comma">
+        Comma is SUBA’s circular economy initiative: clean-ups, plantations and plastic recovery in Shillong, with every drive counted and written up afterwards.
       </PageHeader>
 
-      <section className="bg-mikado text-forest" aria-label="Comma in numbers">
-        <dl className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8 lg:py-14">
-          {tally.map((item) => (
-            <div key={item.label} className="flex flex-col">
-              <dt className="order-2 mt-2 text-lg font-semibold">{item.label}</dt>
-              <dd className="order-1 font-display font-bold leading-none tracking-[-0.04em] text-forest" style={{ fontSize: 'clamp(3.5rem, 8vw, 6rem)' }}>{item.value}</dd>
-              <dd className="order-3 mt-1 text-sm text-forest/85">{item.note}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <Section>
+        <div className="max-w-2xl space-y-5">
+          <h2 className="font-display text-3xl font-bold">What we have done so far</h2>
+          <ul className="list-disc space-y-2 pl-5">
+            {commaProjects.map((project) => (
+              <li key={project.id}>
+                <Link href={`/our-work/${project.id}`} className="font-medium underline decoration-ink/40 underline-offset-4 hover:decoration-ink">{project.title}</Link>: {project.result}
+              </li>
+            ))}
+          </ul>
 
-      <Section tone="white" labelledBy="cycle-heading">
-        <SectionHead label="The model" title="How the cycle works" id="cycle-heading" />
-        <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {cycle.map((step, i) => (
-            <li key={step.title} className="border-t-4 border-green-ink pt-4">
-              <span className="font-display text-7xl font-bold leading-none text-green-ink" aria-hidden="true">{i + 1}</span>
-              <h3 className="mt-3 font-display text-2xl font-bold">{step.title}</h3>
-              <p className="mt-2 leading-relaxed text-suba-muted">{step.body}</p>
-            </li>
-          ))}
-        </ol>
+          <h2 className="pt-6 font-display text-3xl font-bold">How we work</h2>
+          <p>
+            We track what enters the waste stream, then collect and sort it. Material goes to reuse, upcycling or recycling instead of landfill, and whatever value comes out is meant to go back to the community as products, skills and cleaner spaces. Every drive is written up with its numbers afterwards, so anyone can check the result.
+          </p>
+        </div>
       </Section>
 
-      <Section id="programmes" labelledBy="programmes-heading">
-        <SectionHead label="Programmes" title="What Comma runs" id="programmes-heading" />
-        <ul className="border-t border-ink/30">
+      <Section id="programmes" tone="deep" labelledBy="programmes-heading">
+        <SectionHead title="What Comma runs" id="programmes-heading" />
+        <ul className="divide-y divide-ink/15 border-y border-ink/15">
           {commaProgrammes.map((prog) => (
-            <li key={prog.id} className="grid gap-3 border-b border-ink/30 py-7 md:grid-cols-12 md:gap-8">
-              <div className="md:col-span-5">
-                <div className="mb-2 flex flex-wrap items-center gap-3">
-                  <Tag tone={prog.status === 'Active' ? 'green' : 'stamp'}>{prog.status}</Tag>
-                  {prog.since && <span className="label-mono text-suba-muted">Since {prog.since}</span>}
-                </div>
+            <li key={prog.id} className="grid gap-2 py-6 md:grid-cols-12 md:gap-8">
+              <div className="md:col-span-4">
                 <h3 className="font-display text-2xl font-bold leading-snug">
-                  {prog.projectId ? <Link href={`/our-work/${prog.projectId}`} className="hover:underline hover:decoration-2 hover:underline-offset-4">{prog.title}</Link> : prog.title}
+                  {prog.projectId ? <Link href={`/our-work/${prog.projectId}`} className="hover:underline hover:underline-offset-4">{prog.title}</Link> : prog.title}
                 </h3>
+                <p className="meta mt-1">
+                  {prog.status === 'Active' ? 'Active' : 'Planned'}
+                  {prog.since ? `, since ${prog.since}` : ''}
+                </p>
               </div>
-              <div className="md:col-span-3">
-                <p className="font-display text-3xl font-bold leading-none text-green-ink">{prog.metric}</p>
-                <p className="mt-1 text-[0.85rem] leading-snug text-suba-muted">{prog.context}</p>
+              <div className="md:col-span-8">
+                <p className="font-medium">
+                  {prog.metric}, {prog.context}
+                </p>
+                <p className="mt-1 max-w-2xl text-suba-muted">{prog.description}</p>
               </div>
-              <p className="leading-relaxed text-suba-muted md:col-span-4">{prog.description}</p>
             </li>
           ))}
         </ul>
       </Section>
 
       {commaPublications.length > 0 && (
-        <Section tone="deep" labelledBy="comma-research-heading">
-          <SectionHead label="Research" title="Comma research" id="comma-research-heading" />
-          <ul className="border-t border-ink/30">
+        <Section labelledBy="comma-research-heading">
+          <SectionHead title="Comma research" id="comma-research-heading" />
+          <ul className="divide-y divide-ink/15 border-y border-ink/15">
             {commaPublications.map((pub) => (
-              <li key={pub.id} className="grid gap-1 border-b border-ink/30 py-5 sm:grid-cols-12 sm:gap-6">
-                <time dateTime={pub.date} className="label-mono pt-1 text-suba-muted sm:col-span-2">{formatDate(pub.date, 'short')}</time>
-                <div className="sm:col-span-10">
+              <li key={pub.id} className="grid gap-1 py-5 md:grid-cols-12 md:gap-8">
+                <p className="meta md:col-span-3">
+                  <time dateTime={pub.date}>{formatDate(pub.date)}</time>
+                </p>
+                <div className="md:col-span-9">
                   <h3 className="font-display text-xl font-bold leading-snug">
                     {hasFullText(pub) ? <Link href={`/publications/${pub.slug}`} className="hover:underline">{pub.title}</Link> : pub.title}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-[0.95rem] leading-relaxed text-suba-muted">{pub.summary}</p>
+                  <p className="mt-1 line-clamp-2 max-w-2xl text-suba-muted">{pub.summary}</p>
                 </div>
               </li>
             ))}
@@ -103,18 +86,18 @@ export default function CommaPage() {
         </Section>
       )}
 
-      <section className="on-dark bg-green-ink text-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
+      <Section tone="green">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
             <h2 className="font-display text-3xl font-bold text-white">Join a clean-up drive</h2>
-            <p className="mt-2 text-white/90">Bring gloves and water. We handle the rest.</p>
+            <p className="mt-2 text-white/90">Bring gloves and water. We provide the rest.</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/get-involved#volunteer" variant="gold" arrow>Volunteer with Comma</ButtonLink>
-            <ButtonLink href="/updates" variant="ghost">Updates</ButtonLink>
+            <ButtonLink href="/get-involved#volunteer" variant="gold">Volunteer with Comma</ButtonLink>
+            <ButtonLink href="/updates" variant="ghost">Recent updates</ButtonLink>
           </div>
         </div>
-      </section>
+      </Section>
     </>
   );
 }

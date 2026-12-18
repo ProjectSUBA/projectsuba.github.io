@@ -1,30 +1,25 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Inter, JetBrains_Mono } from 'next/font/google';
+import { Archivo, Public_Sans } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CONTACT_EMAIL, SITE_FULL_NAME, SITE_URL, SOCIAL_LINKS } from '@/lib/site';
 
 // Self-hosted fonts: no request from the visitor's browser to Google, no layout
-// shift. Inter and JetBrains Mono are variable fonts (one file covers every
-// weight). Fraunces loads only the weights the design actually uses.
-const fraunces = Fraunces({
+// shift. Both are variable fonts, so one file covers every weight.
+// Archivo is a plain grotesque for headings, close in spirit to the Univers
+// that the brand book names as SUBA's official typeface. Public Sans is the
+// body font, built for readable civic and government text.
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  variable: '--font-archivo',
+  display: 'swap',
+});
+
+const publicSans = Public_Sans({
+  subsets: ['latin'],
   style: ['normal', 'italic'],
-  variable: '--font-fraunces',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains',
+  variable: '--font-public',
   display: 'swap',
 });
 
@@ -34,7 +29,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: TITLE, template: '%s · SUBA' },
+  title: { default: TITLE, template: '%s | SUBA' },
   description: DESCRIPTION,
   applicationName: 'SUBA',
   authors: [{ name: 'SUBA', url: SITE_URL }],
@@ -99,7 +94,7 @@ const organisationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${publicSans.variable}`}>
       <head>
         <script
           type="application/ld+json"

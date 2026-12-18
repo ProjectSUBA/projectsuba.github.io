@@ -22,7 +22,7 @@ If you are not a developer you will mostly need `CONTENT_GUIDE.md`. This README 
 
 - **Framework:** Next.js 16 (App Router), exported as a fully static site
 - **Styling:** Tailwind CSS v4 (theme tokens live in `src/app/globals.css`)
-- **Fonts:** Fraunces, Inter and JetBrains Mono, self-hosted through `next/font` (visitors' browsers never contact Google)
+- **Fonts:** Archivo and Public Sans, self-hosted through `next/font` (visitors' browsers never contact Google)
 - **Hosting:** GitHub Pages, deployed by GitHub Actions. Cloudflare Pages also works (see "Security headers").
 
 There is no server and no database. That keeps hosting free and the attack surface tiny. The trade-off is that forms need either the visitor's email app or a free form service (see "Forms").
@@ -108,7 +108,7 @@ src/
 │   ├── layout/               Header, Footer
 │   ├── home/                 Homepage sections
 │   ├── forms/                ContactForm, NewsletterForm
-│   ├── ui/                   PageHeader, Section, ButtonLink, Tag, FieldPhoto
+│   ├── ui/                   PageHeader, Section, ButtonLink, FieldPhoto
 │   └── icons/SubaLogo.tsx
 └── lib/
     ├── site.ts               Site-wide settings (edit this)
@@ -119,9 +119,9 @@ src/
 
 ---
 
-## Design language
+## Design approach
 
-The site is built like a field journal, not a template. Paper and ink, ruled lines instead of cards, square corners, no shadows or gradients, and one decorative device: a yellow highlighter strip (`<mark>`) used sparingly. Symboh and Comma each have their own look (research paper versus campaign poster) on purpose. When you add something, follow the same logic: rules and tables before boxes, plain headings, and every number saying what it counts and when.
+The site is meant to look like a small organisation made it, not a template. White pages, dark text, plain left-aligned layouts, and one solid dark green block here and there. No cards, shadows, gradients, glows, icons, animation on scroll, small capital labels above headings, or arrows on buttons. Headings just say what the section is. When you add something, keep to the same logic: a heading, then plain text, then a ruled list if there is a list. Every number says what it counts and when. Fonts are Archivo (headings) and Public Sans (body), both set in `src/app/layout.tsx`.
 
 ---
 
@@ -141,14 +141,12 @@ Things the site does not have yet, because they need information only SUBA has: 
 
 | Name | Hex | Use |
 |---|---|---|
-| Ink | `#13281B` | Text and rules |
-| Paper | `#FAF5E4` / `#F0E7C9` | Page backgrounds |
+| Ink | `#1A1A1A` | Text |
+| White / light grey | `#FFFFFF` / `#F3F4F0` | Page backgrounds |
 | Dark Green | `#1A5C2E` | Dark panels, footer |
 | Forest | `#0F3D20` | Buttons, text on yellow |
-| Mikado Yellow | `#FEC110` | The highlighter strip, active states, buttons on dark |
-| Blue (`blue-ink` `#14688F`) | | Symboh's colour |
-| Green (`green-ink` `#1A6B33`) | | Comma's colour |
-| Crimson | `#961416` | Rubber-stamp labels, used rarely |
+| Mikado Yellow | `#FEC110` | Buttons on dark green |
+| Green (`green-ink` `#1A6B33`) | | Links and hover states |
 
 The bright brand colours (`#259745`, `#1F8EC8`, `#F6A225`) fail contrast for small text, so text uses the `-ink` versions defined in `globals.css`.
 

@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { Hero } from '@/components/home/Hero';
 import { Intro } from '@/components/home/Intro';
 import { ProjectsIndex } from '@/components/home/ProjectsIndex';
-import { Ledger } from '@/components/home/Ledger';
-import { Wings } from '@/components/home/Wings';
 import { FieldLog } from '@/components/home/FieldLog';
 import { TakePart } from '@/components/home/TakePart';
 
@@ -19,8 +17,6 @@ export default function HomePage() {
       <Hero />
       <Intro />
       <ProjectsIndex />
-      <Ledger />
-      <Wings />
       <FieldLog />
       <TakePart />
     </>

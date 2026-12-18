@@ -48,6 +48,8 @@ export interface Project {
   status: 'Active' | 'Planned' | 'Completed';
   /** One sentence, shown in lists. */
   summary: string;
+  /** One plain sentence stating what the project has achieved so far, with dates. */
+  result: string;
   /** Paragraphs for the project page. */
   description: string[];
   facts: ProjectFact[];
@@ -94,19 +96,6 @@ export interface FieldEntry {
   after: string;
   reflection?: string;
   credits?: string[];
-}
-
-export interface ValueItem {
-  trait: string;
-  description: string;
-}
-
-export interface LedgerItem {
-  value: string;
-  label: string;
-  /** What the number counts, and the dates it covers. */
-  note: string;
-  href: string;
 }
 
 export interface TeamMember {

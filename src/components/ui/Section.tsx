@@ -1,18 +1,16 @@
 import type { ReactNode } from 'react';
 
-type SectionTone = 'paper' | 'deep' | 'white' | 'green' | 'yellow';
+type SectionTone = 'white' | 'deep' | 'green';
 
 const toneBg: Record<SectionTone, string> = {
-  paper: 'bg-paper',
-  deep: 'bg-paper-deep',
   white: 'bg-white',
+  deep: 'bg-paper-deep',
   green: 'bg-dark-green text-white on-dark',
-  yellow: 'bg-mikado text-forest',
 };
 
-/** A full-width section with the standard vertical rhythm and content width. */
+/** A full-width section with the standard vertical spacing and content width. */
 export function Section({
-  tone = 'paper',
+  tone = 'white',
   id,
   className = '',
   children,
@@ -26,46 +24,38 @@ export function Section({
 }) {
   return (
     <section id={id} aria-labelledby={labelledBy} className={`${toneBg[tone]} ${className}`}>
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">{children}</div>
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">{children}</div>
     </section>
   );
 }
 
-/**
- * The top of a section: a heavy rule, a small label on the left and an optional
- * note or link on the right, like a newspaper section head. The heading goes below.
- */
+/** A section heading, with an optional paragraph under it and an optional link on the right. */
 export function SectionHead({
-  label,
-  aside,
   title,
   id,
+  aside,
   dark = false,
   children,
 }: {
-  label: string;
-  aside?: ReactNode;
-  title?: ReactNode;
+  title: ReactNode;
   id?: string;
+  aside?: ReactNode;
   dark?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <div className="mb-10">
-      <div className={`flex items-baseline justify-between gap-4 border-t-2 pt-3 ${dark ? 'border-white/80' : 'border-ink'}`}>
-        <span className="label-mono">{label}</span>
-        {aside && <span className="text-sm">{aside}</span>}
-      </div>
-      {title && (
+    <div className="mb-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h2
           id={id}
-          className={`mt-6 max-w-3xl font-display font-bold leading-[1.08] ${dark ? 'text-white' : 'text-ink'}`}
-          style={{ fontSize: 'clamp(1.9rem, 4vw, 2.9rem)' }}
+          className={`max-w-3xl font-display font-bold ${dark ? 'text-white' : 'text-ink'}`}
+          style={{ fontSize: 'clamp(1.75rem, 3.4vw, 2.4rem)' }}
         >
           {title}
         </h2>
-      )}
-      {children && <p className={`mt-4 max-w-2xl text-pretty text-[1.0625rem] leading-relaxed ${dark ? 'text-white/85' : 'text-suba-muted'}`}>{children}</p>}
+        {aside && <div className="text-[0.95rem]">{aside}</div>}
+      </div>
+      {children && <p className={`mt-3 max-w-2xl text-pretty ${dark ? 'text-white/85' : 'text-suba-muted'}`}>{children}</p>}
     </div>
   );
 }
