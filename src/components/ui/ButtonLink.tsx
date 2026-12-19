@@ -14,7 +14,7 @@ const variants: Record<Variant, string> = {
   ghost: 'border border-white text-white hover:bg-white hover:text-forest',
 };
 
-/** A link styled as a button. Internal paths use next/link; mailto and http links use a plain anchor. */
+/** A link styled as a button. Internal pages use next/link; files, mailto and http links use a plain anchor. */
 export function ButtonLink({
   href,
   variant = 'primary',
@@ -27,7 +27,7 @@ export function ButtonLink({
   className?: string;
 }) {
   const classes = `inline-flex items-center justify-center px-5 py-2.5 text-[0.95rem] font-semibold transition-colors ${variants[variant]} ${className}`;
-  const external = /^(https?:|mailto:|tel:)/.test(href);
+  const external = /^(https?:|mailto:|tel:)|\.pdf$/.test(href);
 
   if (external) {
     const isWeb = href.startsWith('http');

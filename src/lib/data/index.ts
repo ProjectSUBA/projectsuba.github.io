@@ -36,6 +36,7 @@ export const publications: Publication[] = [
     category: 'Research Paper',
     author: 'Symboh Research Team',
     kind: 'summary',
+    downloadUrl: '/documents/shillong-cherry-blossom-forecast.pdf',
     summary: 'Shillong sets its cherry blossom festival dates months ahead, and the trees do not always agree. We compared 16 years of bloom dates with the weather and the festival calendar to see whether the flowers can be forecast.',
     wing: 'Symboh',
     tags: ['Cherry Blossom', 'Tourism', 'Climate', 'Shillong'],

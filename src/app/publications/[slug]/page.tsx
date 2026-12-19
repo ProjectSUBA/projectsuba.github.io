@@ -123,7 +123,7 @@ export default async function PublicationDetailPage({ params }: PageProps) {
 
               {hasDownload(pub) ? (
                 <div className="mt-6">
-                  <ButtonLink href={pub.downloadUrl!}>Download the PDF</ButtonLink>
+                  <ButtonLink href={pub.downloadUrl!}>{isSummary ? 'Download the full paper (PDF)' : 'Download the PDF'}</ButtonLink>
                 </div>
               ) : (
                 isSummary && (

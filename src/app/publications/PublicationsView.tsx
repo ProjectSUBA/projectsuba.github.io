@@ -32,7 +32,8 @@ function FilterLink({ href, active, children }: { href: string; active: boolean;
 
 function statusOf(pub: Publication): string {
   if (!hasFullText(pub)) return 'Full text coming soon';
-  return pub.kind === 'summary' ? 'Summary online' : 'Full text online';
+  if (pub.kind !== 'summary') return 'Full text online';
+  return hasDownload(pub) ? 'Summary and full PDF online' : 'Summary online';
 }
 
 /**
