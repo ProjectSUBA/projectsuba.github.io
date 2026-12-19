@@ -29,6 +29,11 @@ export interface PublicationSection {
   paragraphs: string[];
   /** Optional pull quote shown after the paragraphs in this section */
   quote?: { text: string; attribution?: string };
+  /**
+   * Optional chart or picture shown after the paragraphs. `alt` describes it for people who
+   * cannot see it. `smallSrc` is an optional version drawn for phones.
+   */
+  figure?: { title?: string; src: string; width: number; height: number; smallSrc?: string; alt: string; caption: string };
 }
 
 /** One number with an honest definition: what it counts and the dates it covers. */

@@ -29,6 +29,88 @@ const F = {
 
 export const publications: Publication[] = [
   {
+    id: 'pub-007',
+    slug: 'shillong-cherry-blossom-forecast',
+    title: 'When Will the Cherry Trees Bloom? Planning Shillong’s Festival Around the Flowers',
+    date: '2026-12-19',
+    category: 'Research Paper',
+    author: 'Symboh Research Team',
+    kind: 'summary',
+    summary: 'Shillong sets its cherry blossom festival dates months ahead, and the trees do not always agree. We compared 16 years of bloom dates with the weather and the festival calendar to see whether the flowers can be forecast.',
+    wing: 'Symboh',
+    tags: ['Cherry Blossom', 'Tourism', 'Climate', 'Shillong'],
+    body: [
+      {
+        heading: 'The festival often misses the flowers',
+        paragraphs: [
+          'Shillong’s cherry trees flower in autumn, and not on the same date each year. Since 2010 the bloom has come as early as 28 October and as late as 29 November. The festival has to be announced long before anyone can see a flower.',
+          'Eight festivals were held between 2016 and 2025, and six of them were more than a week away from the bloom. In 2017 the festival closed on 11 November and the trees bloomed around the 22nd. In 2021 it opened on 25 November, ten days after the bloom.',
+        ],
+        figure: {
+          title: 'Festival dates and bloom dates, 2016 to 2025',
+          src: '/images/symboh/cherry-blossom-festival-and-bloom.svg',
+          width: 680,
+          height: 320,
+          smallSrc: '/images/symboh/cherry-blossom-festival-and-bloom-small.svg',
+          alt: 'Chart of festival dates and bloom dates in November for eight festivals. The festival came 11 days early in 2016 and 13 days early in 2017. It came 11 days late in 2018, 11 in 2021, 10 in 2023 and 13 in 2025. In 2019 and 2024 it fell during the bloom.',
+          caption: 'Days between the middle of each festival and the date of the bloom. There was no festival in 2020 or 2022. The open circle for 2025 marks a date we are unsure of: a reporter at that year’s festival wrote that full bloom had not yet come.',
+        },
+      },
+      {
+        heading: 'How we dated the bloom',
+        paragraphs: [
+          'Nobody keeps an official record of when the trees flower. For each year from 2010 to 2025 we took the time when photos of the blossom on Twitter, Instagram and similar sites were most numerous.',
+          'We then checked those dates against news reports, dated photos and the notes of SeasonWatch volunteers, who visit the same trees again and again. Other evidence supports our date in seven of the 16 years. In seven more we found nothing to check it against, and in 2010 and 2025 the evidence disagrees with us.',
+        ],
+      },
+      {
+        heading: 'Can the weather tell us?',
+        paragraphs: [
+          'Partly. When early October is warm, the trees tend to flower later. We tested a simple model that adds up how cold it has been since 1 October and expects flowers once the total reaches a set level.',
+          'October 2018 was the coldest of the 16. The cold added up quickly, the model expected flowers on 6 November, and the trees bloomed on the 5th. October 2020 was the warmest. The level was reached on 20 November, and the trees bloomed that day.',
+          'Those are two of its best years. It was more than two weeks out in four others: 2010, 2011, 2014 and 2025.',
+        ],
+        figure: {
+          title: 'How the cold added up each autumn, 2010 to 2025',
+          src: '/images/symboh/cherry-blossom-october-cold.svg',
+          width: 680,
+          height: 397,
+          smallSrc: '/images/symboh/cherry-blossom-october-cold-small.svg',
+          alt: 'Line chart of the cold added up from 1 October to 30 November, one line for each year from 2010 to 2025. The line for 2018, the coldest October, reaches the level where the model expects flowers on 6 November, and the trees bloomed on 5 November. The line for 2020, the warmest October, reaches it on 20 November, the day the trees bloomed. Dots mark the bloom in the other years. Most are near the level, and four are far from it.',
+          caption: 'Each line is one year and each dot is the bloom of that year. Every day adds the number of degrees its average temperature was below 24°C. The closer a dot is to the dashed line, the better the model did. Temperatures are ERA5 estimates for Shillong.',
+        },
+      },
+      {
+        heading: 'How good is the forecast?',
+        paragraphs: [
+          'Made on 16 October each year from 2015 to 2025, the model’s forecasts were wrong by 5.5 days on average. Going by the middle of past bloom dates was wrong by 7 days.',
+          'That is a small gain. Saying 15 November every year would have done just as well, although nobody knew that in 2015. With readings from Shillong’s own weather station the model did no better than past dates. We also chose the model after seeing all the years, so its first fair test is the 2027 season. For now, a forecast made in October can be wrong by about two weeks either way.',
+        ],
+      },
+      {
+        heading: 'What we suggest',
+        paragraphs: [
+          'Fix the concerts early, for the middle of November. Going by the middle of past bloom dates would have put four of the eight festivals within a week of the flowers, where the actual dates managed two. For 2027 we suggest 12 to 14 November. The trees may still peak before or after that weekend.',
+          'Let the walks, photography events and stalls follow the trees. These are cheap to move, so their dates can wait for an October forecast and for the first flowers.',
+          'Watch the trees. About twenty marked trees between Upper Shillong and Ward’s Lake, checked every week from October to December, would teach us more than another model.',
+        ],
+      },
+      {
+        heading: 'What we do not know yet',
+        paragraphs: [
+          'Sixteen years is a short record, and we have not published the photo counts behind the dates. The trees that volunteers followed most closely are at Nongstoin, about 60 kilometres from Shillong. We also do not know how many visitors come for the flowers and how many come for the music.',
+          'You can help with the first of these. If you have photos of cherry trees in flower in Shillong from any past year, and you know the date and the place, please send them to us.',
+        ],
+      },
+      {
+        heading: 'Data we used',
+        paragraphs: [
+          'Weather: ERA5 and ERA5-Land through Open-Meteo, the India Meteorological Department’s gridded data, and the Shillong station record held by the US National Centers for Environmental Information. Trees: SeasonWatch and iNaturalist. The full paper has the method, the tests and the references.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'pub-001',
     slug: 'urban-mobility-shillong-policy-framework',
     title: 'Urban Mobility in Shillong: A Policy Framework for Sustainable Transport',
@@ -316,6 +398,14 @@ export const commaProgrammes: Programme[] = [
 ];
 
 export const newsItems: NewsItem[] = [
+  {
+    id: 'n7',
+    title: 'New research: can Shillong’s cherry blossom be forecast?',
+    type: 'News',
+    date: '2026-12-19',
+    description: 'Six of the eight cherry blossom festivals held between 2016 and 2025 were more than a week away from the bloom. Symboh looked at 16 years of bloom dates and what the festival could do about it. The summary is on the Publications page.',
+    location: 'Shillong',
+  },
   {
     id: 'n1',
     title: 'Ward 16 clean-up, drive 9: 94 kg in 3 hours',

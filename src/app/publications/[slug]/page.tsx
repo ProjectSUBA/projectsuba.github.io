@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { publications } from '@/lib/data';
@@ -85,6 +86,16 @@ export default async function PublicationDetailPage({ params }: PageProps) {
                       <p key={j} className="max-w-prose">{paragraph}</p>
                     ))}
                   </div>
+                  {section.figure && (
+                    <figure className="mt-8 max-w-[680px] border-t border-ink pt-3">
+                      {section.figure.title && <p className="mb-5 font-semibold leading-snug">{section.figure.title}</p>}
+                      <picture>
+                        {section.figure.smallSrc && <source media="(max-width: 639px)" srcSet={section.figure.smallSrc} />}
+                        <Image src={section.figure.src} alt={section.figure.alt} width={section.figure.width} height={section.figure.height} className="h-auto w-full" />
+                      </picture>
+                      <figcaption className="meta mt-3">{section.figure.caption}</figcaption>
+                    </figure>
+                  )}
                   {section.quote && (
                     <blockquote className="mt-6 max-w-prose pl-6">
                       <p className="text-xl leading-snug">&ldquo;{section.quote.text}&rdquo;</p>
