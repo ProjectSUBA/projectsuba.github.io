@@ -84,6 +84,8 @@ export interface NewsItem {
   location?: string;
   /** Project id, if this update belongs to one. */
   project?: string;
+  /** Publication slug, if this update announces one. */
+  publication?: string;
 }
 
 /** A dated record from the field: before, during and after, per the SUBA brand book. */

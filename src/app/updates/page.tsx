@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { NewsletterForm } from '@/components/forms/NewsletterForm';
-import { newsItems, projects } from '@/lib/data';
+import { newsItems, projects, publications } from '@/lib/data';
 import { formatDate, todayISO } from '@/lib/ui';
 
 export const metadata: Metadata = {
@@ -20,6 +20,7 @@ export default function UpdatesPage() {
 
   const years = Array.from(new Set(log.map((n) => n.date.slice(0, 4)))).sort((a, b) => b.localeCompare(a));
   const projectTitle = (id?: string) => projects.find((p) => p.id === id)?.title;
+  const isSummary = (slug: string) => publications.find((p) => p.slug === slug)?.kind === 'summary';
 
   return (
     <>
@@ -77,6 +78,13 @@ export default function UpdatesPage() {
                     <div className="md:col-span-9">
                       <h4 className="font-display text-xl font-bold leading-snug">{item.title}</h4>
                       <p className="mt-1 max-w-2xl text-suba-muted">{item.description}</p>
+                      {item.publication && (
+                        <p className="mt-2">
+                          <Link href={`/publications/${item.publication}`} className="font-medium underline decoration-ink/40 underline-offset-4 hover:decoration-ink">
+                            {isSummary(item.publication) ? 'Read the summary' : 'Read the publication'}
+                          </Link>
+                        </p>
+                      )}
                       {item.project && (
                         <p className="mt-2">
                           <Link href={`/our-work/${item.project}`} className="font-medium underline decoration-ink/40 underline-offset-4 hover:decoration-ink">

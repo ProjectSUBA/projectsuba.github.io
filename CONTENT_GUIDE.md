@@ -106,7 +106,7 @@ Find `newsItems`:
 
 ```ts
 {
-  id: 'n7',
+  id: 'n8',
   title: 'A short, clear headline',
   type: 'Event',
   date: '2026-12-15',
@@ -116,7 +116,7 @@ Find `newsItems`:
 },
 ```
 
-`type` must be `'News'`, `'Event'`, `'Announcement'` or `'Update'`. `project` is optional.
+`type` must be `'News'`, `'Event'`, `'Announcement'` or `'Update'`. `project` is optional. If the update announces a publication, add `publication: 'its-slug'` and the entry links to it. Every `id` must be different from the others.
 
 **Upcoming versus past is decided by the date, automatically.** An `Event` dated today or later appears under "Coming up" on the Updates page. Once its date passes it moves into the dated log. The site rebuilds every night, so this happens by itself.
 
@@ -132,7 +132,7 @@ Find the `publications` list:
 
 ```ts
 {
-  id: 'pub-007',
+  id: 'pub-008',
   slug: 'your-publication-url-name',
   title: 'The Full Title',
   date: '2026-07-01',

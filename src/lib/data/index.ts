@@ -43,8 +43,8 @@ export const publications: Publication[] = [
       {
         heading: 'The festival often misses the flowers',
         paragraphs: [
-          'Shillong’s cherry trees flower in autumn, and not on the same date each year. Since 2010 the bloom has come as early as 28 October and as late as 29 November. The festival has to be announced long before anyone can see a flower.',
-          'Eight festivals were held between 2016 and 2025, and six of them were more than a week away from the bloom. In 2017 the festival closed on 11 November and the trees bloomed around the 22nd. In 2021 it opened on 25 November, ten days after the bloom.',
+          'Shillong’s cherry trees flower in autumn, and not on the same date each year. Since 2010 the bloom has come as early as 5 November and as late as 29 November, leaving aside 2010 and 2025, where our dates are doubtful. The festival has to be announced long before anyone can see a flower.',
+          'Eight festivals were held between 2016 and 2025, and six of them were more than a week away from the bloom (five, if our date for 2025 is wrong). In 2017 the festival closed on 11 November and the trees bloomed around the 22nd. In 2021 it opened on 25 November, ten days after the bloom.',
         ],
         figure: {
           title: 'Festival dates and bloom dates, 2016 to 2025',
@@ -66,25 +66,25 @@ export const publications: Publication[] = [
       {
         heading: 'Can the weather tell us?',
         paragraphs: [
-          'Partly. When early October is warm, the trees tend to flower later. We tested a simple model that adds up how cold it has been since 1 October and expects flowers once the total reaches a set level.',
-          'October 2018 was the coldest of the 16. The cold added up quickly, the model expected flowers on 6 November, and the trees bloomed on the 5th. October 2020 was the warmest. The level was reached on 20 November, and the trees bloomed that day.',
+          'The weather tells us some of it. When early October is warm, the trees tend to flower later. We tested a simple model that adds up how cold it has been since 1 October and expects flowers once the total reaches a set level.',
+          'We first looked back, giving the model the weather that actually happened. October 2018 was the coldest of the 16. The cold added up quickly, the model put the bloom on 6 November, and the trees bloomed on the 5th. October 2020 was the warmest. The level was reached on 20 November, and the trees bloomed that day.',
           'Those are two of its best years. It was more than two weeks out in four others: 2010, 2011, 2014 and 2025.',
         ],
         figure: {
-          title: 'How the cold added up each autumn, 2010 to 2025',
-          src: '/images/symboh/cherry-blossom-october-cold.svg',
+          title: 'The model’s date and the real bloom, 2010 to 2025',
+          src: '/images/symboh/cherry-blossom-model-and-bloom.svg',
           width: 680,
-          height: 397,
-          smallSrc: '/images/symboh/cherry-blossom-october-cold-small.svg',
-          alt: 'Line chart of the cold added up from 1 October to 30 November, one line for each year from 2010 to 2025. The line for 2018, the coldest October, reaches the level where the model expects flowers on 6 November, and the trees bloomed on 5 November. The line for 2020, the warmest October, reaches it on 20 November, the day the trees bloomed. Dots mark the bloom in the other years. Most are near the level, and four are far from it.',
-          caption: 'Each line is one year and each dot is the bloom of that year. Every day adds the number of degrees its average temperature was below 24°C. The closer a dot is to the dashed line, the better the model did. Temperatures are ERA5 estimates for Shillong.',
+          height: 448,
+          smallSrc: '/images/symboh/cherry-blossom-model-and-bloom-small.svg',
+          alt: 'Chart comparing the bloom date with the model’s date for each year from 2010 to 2025. In ten of the 16 years they are within five days of each other. The model was early by 10 days in 2016 and 8 days in 2017, and more than two weeks out in 2010, 2011, 2014 and 2025.',
+          caption: 'Each row is one year. The model’s date is worked out from that autumn’s actual weather, with its level set using the other 15 years, so these are not forecasts made in advance. Open circles mark two bloom dates that other evidence contradicts. Temperatures are ERA5 estimates for Shillong.',
         },
       },
       {
         heading: 'How good is the forecast?',
         paragraphs: [
           'Made on 16 October each year from 2015 to 2025, the model’s forecasts were wrong by 5.5 days on average. Going by the middle of past bloom dates was wrong by 7 days.',
-          'That is a small gain. Saying 15 November every year would have done just as well, although nobody knew that in 2015. With readings from Shillong’s own weather station the model did no better than past dates. We also chose the model after seeing all the years, so its first fair test is the 2027 season. For now, a forecast made in October can be wrong by about two weeks either way.',
+          'That is a small gain. Saying 15 November every year would have done just as well, although nobody knew that in 2015. With readings from Shillong’s own weather station the model did no better than past dates. We also chose the model after seeing all the years. When the choice had to be made from earlier years only, the forecasts missed by 9.4 days, which is worse than going by past dates. So the model’s first fair test is the 2027 season. For now, a forecast made in October can be wrong by about two weeks either way.',
         ],
       },
       {
@@ -403,8 +403,9 @@ export const newsItems: NewsItem[] = [
     title: 'New research: can Shillong’s cherry blossom be forecast?',
     type: 'News',
     date: '2026-12-19',
-    description: 'Six of the eight cherry blossom festivals held between 2016 and 2025 were more than a week away from the bloom. Symboh looked at 16 years of bloom dates and what the festival could do about it. The summary is on the Publications page.',
+    description: 'Six of the eight cherry blossom festivals held between 2016 and 2025 were more than a week away from the bloom. Symboh looked at 16 years of bloom dates and what the festival could do about it.',
     location: 'Shillong',
+    publication: 'shillong-cherry-blossom-forecast',
   },
   {
     id: 'n1',
