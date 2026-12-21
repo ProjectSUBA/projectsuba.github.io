@@ -29,6 +29,91 @@ const F = {
 
 export const publications: Publication[] = [
   {
+    id: 'pub-008',
+    slug: 'how-hard-is-a-first-class',
+    title: 'How Hard Is a First Class in Meghalaya?',
+    date: '2026-12-21',
+    category: 'Research Paper',
+    author: 'Symboh Research Team',
+    kind: 'summary',
+    downloadUrl: '/documents/how-hard-is-a-first-class.pdf',
+    summary: 'In 2024 about one in seven pupils who passed Class 12 under the Meghalaya board had a first class. In Mizoram, where pupils do about as well on national tests, it was more than two in five. We looked at how much of the difference comes from the exam.',
+    wing: 'Symboh',
+    tags: ['Education', 'Board Exams', 'MBOSE', 'Meghalaya'],
+    body: [
+      {
+        heading: 'Similar pupils, very different mark sheets',
+        paragraphs: [
+          'A first class means 60 per cent or more. In 2024, 15 per cent of the pupils who passed Class 12 under the Meghalaya Board of School Education (MBOSE) had one. In Mizoram it was 43 per cent.',
+          'On national tests the two states are hard to tell apart. The government’s survey of Class 10 pupils in November 2021 gave both an average of 221, and most of those pupils would have sat Class 12 in 2024. In the survey of 2018 Mizoram was a little ahead. In the NEET exam of 2024 the averages were less than two marks apart.',
+        ],
+        figure: {
+          title: 'Meghalaya and Mizoram on national tests and in their own Class 12 exams',
+          src: '/images/symboh/first-class-meghalaya-mizoram.svg',
+          width: 680,
+          height: 374,
+          smallSrc: '/images/symboh/first-class-meghalaya-mizoram-small.svg',
+          alt: 'Bar chart comparing Meghalaya and Mizoram. Class 10 national survey average in 2018: 242 and 249 out of 500. In 2021: 221 and 221. NEET 2024 average: 156 and 155 out of 720. Class 12 passers with a first class in 2024: 15 per cent and 43 per cent.',
+          caption: 'Survey scores are averages for mathematics, science, social science and English in the National Achievement Survey. NEET averages are for exam centres in each state. Only pupils who want to study medicine sit it.',
+        },
+      },
+      {
+        heading: 'How we compared the boards',
+        paragraphs: [
+          'Each board sets and marks its own papers, so 60 per cent in one state may be harder to get than 60 in another. To compare them we used a test that pupils of many boards had taken, the National Achievement Survey of 2018.',
+          'If the top 13 per cent of a board’s pupils got a first class, we looked up the score that the top 13 per cent had reached in the survey. A high score means that a first class from that board is hard to get.',
+        ],
+      },
+      {
+        heading: 'What we found',
+        paragraphs: [
+          'Up to 2024, a Class 12 first class from MBOSE was among the hardest in the country to get. In 2020 it was harder at only two of the 26 boards we could compare.',
+          'Against Mizoram, exam standards explain about three quarters of the gap in Class 12. On our figures, a pupil in Shillong was less likely to get a first class than a pupil in Aizawl who knew just as much.',
+          'Against CBSE the answer is different. In 2024, 82 per cent of those who passed Class 12 under CBSE had a first class, but CBSE’s pupils also scored much higher in the survey. Exam standards explain between a tenth and two fifths of that gap, depending on the year, and perhaps half in 2020. The rest comes from what pupils had learned.',
+          'Many colleges and employers use the same cut-off for every board, and up to 2024 that worked against pupils from MBOSE.',
+        ],
+      },
+      {
+        heading: 'Results have risen since 2024',
+        paragraphs: [
+          'MBOSE’s Class 12 results have changed quickly. The share of passers with a first class went from 15 per cent in 2024 to 21 per cent in 2025 and 28 per cent in 2026. In Class 10 the pass rate went from 56 per cent to 87 in 2025, and it was still 87 in 2026.',
+          'The exams changed too. The Class 10 papers of 2025 had many more multiple choice questions, and in Class 12 many subjects moved to CBSE’s question pattern in 2026. The Class 12 change can hardly explain the rise of 2025, which came a year earlier, and we do not know what does.',
+          'When results jump this fast it is hard to say how much more pupils have learned. We found no figures for the other boards after 2024, so we also cannot say whether Meghalaya is catching up.',
+        ],
+        figure: {
+          title: 'Class 12 passers with a first class, 2012 to 2026',
+          src: '/images/symboh/first-class-share-by-year.svg',
+          width: 680,
+          height: 380,
+          smallSrc: '/images/symboh/first-class-share-by-year-small.svg',
+          alt: 'Line chart of the share of Class 12 passers with a first class. In 2012 Meghalaya had 11 per cent and Mizoram 12. By 2024 Meghalaya had 15 per cent, Mizoram 43, the middle board 66 and CBSE 82. Meghalaya then rose to 21 per cent in 2025 and 28 per cent in 2026.',
+          caption: 'The middle board is the median of the 12 boards with figures for every year from 2012 to 2024. The dashed part for Meghalaya comes from MBOSE’s own result sheets. In 2021, the pandemic year, the way marks were given changed.',
+        },
+      },
+      {
+        heading: 'What we suggest',
+        paragraphs: [
+          'MBOSE could publish how marks are spread in each subject every year, and explain what has changed in its papers and marking. If it also repeated a few secret questions from one year to the next, anyone could tell a better year from an easier paper.',
+          'The national tables need correcting. For 2018, 2019 and 2020 they show over a third fewer Class 12 first classes for MBOSE than the board’s own result sheets do.',
+          'Colleges that select on Class 12 marks could stop treating every board’s marks as the same. For the gap with CBSE, though, the state’s best hope is better teaching, above all in mathematics and science, where Meghalaya’s pupils were furthest behind.',
+        ],
+      },
+      {
+        heading: 'What we do not know yet',
+        paragraphs: [
+          'The survey tested pupils in Class 10, and we used it to judge Class 12 exams as well. In CBSE’s case it covered private schools only. We also cannot tell whether MBOSE’s first class was strict or whether marks in Mizoram follow learning less closely, because both would look the same in the published totals. And if the survey measured learning better in one of the two states, the exam’s part of the gap with Mizoram could be nearer half.',
+          'A short common test for Class 12 pupils of MBOSE, CBSE and Mizoram, held just before their board exams, would settle most of this.',
+        ],
+      },
+      {
+        heading: 'Data we used',
+        paragraphs: [
+          'Exam results: the Ministry of Education’s yearly volumes for 2012 to 2024 and MBOSE’s result sheets up to 2026. Tests: the National Achievement Surveys of 2018 and 2021 and the NEET results of 2024. The full paper has the method, the checks and the references.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'pub-007',
     slug: 'shillong-cherry-blossom-forecast',
     title: 'When Will the Cherry Trees Bloom? Planning Shillong’s Festival Around the Flowers',
@@ -399,6 +484,15 @@ export const commaProgrammes: Programme[] = [
 ];
 
 export const newsItems: NewsItem[] = [
+  {
+    id: 'n8',
+    title: 'New research: how hard is a first class in Meghalaya?',
+    type: 'News',
+    date: '2026-12-21',
+    description: 'Pupils in Meghalaya and Mizoram do about equally well on national tests, but in 2024 Mizoram’s board gave a first class to nearly three times as large a share of its Class 12 passers. Symboh looked at how much of the gap comes from the exam.',
+    location: 'Shillong',
+    publication: 'how-hard-is-a-first-class',
+  },
   {
     id: 'n7',
     title: 'New research: can Shillong’s cherry blossom be forecast?',
