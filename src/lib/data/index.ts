@@ -36,7 +36,6 @@ export const publications: Publication[] = [
     category: 'Research Paper',
     author: 'Symboh Research Team',
     kind: 'summary',
-    downloadUrl: '/documents/how-hard-is-a-first-class.pdf',
     summary: 'In 2024 about one in seven pupils who passed Class 12 under the Meghalaya board had a first class. In Mizoram, where pupils do about as well on national tests, it was more than two in five. We looked at how much of the difference comes from the exam.',
     wing: 'Symboh',
     tags: ['Education', 'Board Exams', 'MBOSE', 'Meghalaya'],

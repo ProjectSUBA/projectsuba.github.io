@@ -7,7 +7,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { Section } from '@/components/ui/Section';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { formatDate, hasDownload, hasFullText, readingMinutes, shorten } from '@/lib/ui';
-import { SITE_URL, mailto } from '@/lib/site';
+import { CONTACT_EMAIL, SITE_URL, mailto } from '@/lib/site';
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -128,7 +128,7 @@ export default async function PublicationDetailPage({ params }: PageProps) {
               ) : (
                 isSummary && (
                   <div className="mt-6">
-                    <p className="text-[0.95rem] text-suba-muted">This page summarises a longer document that is not online yet. You can ask us for it.</p>
+                    <p className="break-words text-[0.95rem] text-suba-muted">This page summarises a longer document. If you would like a copy, email us at {CONTACT_EMAIL}.</p>
                     <div className="mt-3">
                       <ButtonLink
                         variant="outline"
