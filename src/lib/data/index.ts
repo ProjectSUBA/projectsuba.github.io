@@ -67,9 +67,25 @@ export const publications: Publication[] = [
         heading: 'What we found',
         paragraphs: [
           'Up to 2024, a Class 12 first class from MBOSE was among the hardest in the country to get. In 2020 it was harder at only two of the 26 boards we could compare.',
-          'Against Mizoram, exam standards explain about three quarters of the gap in Class 12. On our figures, a pupil in Shillong was less likely to get a first class than a pupil in Aizawl who knew just as much.',
+          'Against Mizoram, exam standards explain about three quarters of the gap in Class 12 in the years from 2018 to 2024. On our figures, a pupil in Shillong was less likely to get a first class than a pupil in Aizawl who knew just as much.',
           'Against CBSE the answer is different. In 2024, 82 per cent of those who passed Class 12 under CBSE had a first class, but CBSE’s pupils also scored much higher in the survey. Exam standards explain between a tenth and two fifths of that gap, depending on the year, and perhaps half in 2020. The rest comes from what pupils had learned.',
+          'In Class 10 the exam matters less against CBSE. In 2018, the year of the survey, MBOSE’s first class was slightly easier to get than CBSE’s, and in the years after, exam standards explain no more than about a fifth of the gap. Against Mizoram they explain half of the Class 10 gap in 2018 and about 70 to 80 per cent after that. We could not check MBOSE’s Class 10 counts against its own result sheets, so these figures are less certain than the ones for Class 12.',
+        ],
+        figure: {
+          title: 'How much of the gap in first classes comes from exam standards',
+          src: '/images/symboh/first-class-exam-part.svg',
+          width: 680,
+          height: 298,
+          smallSrc: '/images/symboh/first-class-exam-part-small.svg',
+          alt: 'Dot chart of the part of the first class gap that comes from exam standards, one dot for each year from 2018 to 2024 without 2021. Class 12: 73 to 79 per cent against Mizoram and 11 to 41 per cent against CBSE. Class 10: 50 to 79 per cent against Mizoram and minus 16 to 21 per cent against CBSE. The lowest value in both Class 10 rows is for 2018.',
+          caption: 'Each dot is one exam year from 2018 to 2024. We left out 2021, when marks were given differently because of the pandemic. Below zero, MBOSE’s first class was the easier one to get. In 2017, when the Class 12 gap with Mizoram was still small, the exam’s part of it was about a quarter.',
+        },
+      },
+      {
+        heading: 'What this means for a pupil',
+        paragraphs: [
           'Many colleges and employers use the same cut-off for every board, and up to 2024 that worked against pupils from MBOSE.',
+          'Comparing ranks has the opposite problem. In 2023 a mark of 74 put a pupil in the top 1 per cent at MBOSE, while at CBSE it took 94. But CBSE’s pupils had learned more on average, so the two marks do not show the same learning. By our rough estimate, 74 from MBOSE matched about 80 from CBSE. That is an illustration for one year and should not be used to convert anyone’s marks.',
         ],
       },
       {
@@ -101,7 +117,7 @@ export const publications: Publication[] = [
         heading: 'What we do not know yet',
         paragraphs: [
           'The survey tested pupils in Class 10, and we used it to judge Class 12 exams as well. In CBSE’s case it covered private schools only. We also cannot tell whether MBOSE’s first class was strict or whether marks in Mizoram follow learning less closely, because both would look the same in the published totals. And if the survey measured learning better in one of the two states, the exam’s part of the gap with Mizoram could be nearer half.',
-          'A short common test for Class 12 pupils of MBOSE, CBSE and Mizoram, held just before their board exams, would settle most of this.',
+          'A short common test for Class 12 pupils of MBOSE, CBSE and Mizoram, held just before their board exams, would settle most of this. Nobody outside our team has checked the method yet, and we would like to hear from anyone who works on exams or testing.',
         ],
       },
       {
